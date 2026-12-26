@@ -1,57 +1,144 @@
-# Stremio Native for Android
+<p align="center">
+  <img src=".github/readme/banner.png" alt="Stremio Native Android App" width="100%">
+</p>
 
-A native Stremio client in Kotlin and Jetpack Compose, with ExoPlayer and MPV, and a streaming
-server written in Rust inside the app.
+<p align="center">
+  <a href="https://github.com/emanique/stremio-native-app-android/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/emanique/stremio-native-app-android?style=for-the-badge&label=version&color=15803d"></a>
+  <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-334155?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Kotlin Jetpack Compose" src="https://img.shields.io/badge/Kotlin-Jetpack_Compose-334155?style=for-the-badge&logo=kotlin&logoColor=white">
+  <img alt="Player ExoPlayer + MPV" src="https://img.shields.io/badge/Player-ExoPlayer_%2B_MPV-334155?style=for-the-badge">
+</p>
 
-It is based on [Stremio Mobile for Android](https://github.com/stremio-native/stremio-android) by
-Matthew Shaji (perpetus), whose history is kept in this repository. It is a community project, not
-an official Stremio app.
+<p align="center">
+  <a href="https://github.com/emanique/stremio-native-central-server">🟣 Central Server</a> ·
+  <a href="https://github.com/emanique/stremio-native-app-windows">🔵 Windows App</a> ·
+  <b>🟢 Android App</b> ·
+  <a href="https://github.com/emanique/stremio-native-app-androidtv">🩷 Android TV App</a> ·
+  <a href="https://github.com/emanique/stremio-native-local-server">🟠 Local Server</a>
+</p>
 
-There is a sibling repository for Android TV: https://github.com/emanique/stremio-native-app-androidtv
+**A native Stremio client for phones and tablets**, in Kotlin and Jetpack Compose, with a streaming server written in Rust inside the app.
 
-## Install
+> **🇵🇹 Português:** app nativa para telemóvel e tablet Android, com servidor próprio incluído. Também funciona com o servidor central na rede de casa: em Settings → Streaming Server, carregue em “Search for servers on the network”.
 
-On the phone, open [the latest release](https://github.com/emanique/stremio-native-app-android/releases/latest) and get
-`...-arm64-v8a-release.apk` (`...-armeabi-v7a-release.apk` on old 32-bit phones).
+## ✨ Features
 
-Android asks once for permission to install apps from that source.
+| | |
+| --- | --- |
+| 📱 **Made for touch** | Gestures in the player and haptic feedback |
+| 🎧 **Plays in the background** | Goes on when you leave the app, if you want |
+| 🎬 **Two players** | ExoPlayer and MPV, with hardware decoding |
+| ⭐ **Featured now** | A highlight at the top of Home, as in the other apps |
+| 🎞️ **MyPlaylist** | The films kept by the chosen server, as a catalogue in every account and profile |
+| ▶️ **Continue Watching** | Opens the source the server already has, instead of downloading another one |
+| 💬 **Subtitles** | Size, colours and position, and live Portuguese ones made by the central server |
+| 👥 **Profiles** | Those of the account, with their own add-ons |
+| 📊 **Server Config** | Dashboard, cache and settings of the server, without leaving the app |
 
-The app looks for new versions in the releases of this repository.
+## 🧩 The Stremio Native ecosystem
 
-## Streaming server
+Five repositories, one system. Each app works alone with the server it has inside, or together with the central server of the house. The highlighted box is this repository.
 
-A new install uses the server inside the app. To use a
-[central server](https://github.com/emanique/stremio-native-central-server) instead, go to
-Settings > Streaming Server and press "Search for servers on the network", or type its address.
+```mermaid
+flowchart TB
+    subgraph screens["📺 Where you watch"]
+        direction LR
+        win["🔵 Windows App"]
+        phone["🟢 Android App"]
+        tv["🩷 Android TV App"]
+        web["🌐 Any browser"]
+    end
+    central["🟣 Central Server<br/>films, web player, subtitles, conversion"]
+    local["🟠 Local Server<br/>shared streaming engine"]
 
-## Build
+    win & phone & tv -->|"home network"| central
+    web -->|"web player"| central
+    local -.->|"built into"| win & phone & tv
+    local -.->|"base of"| central
+
+    style central fill:#7c3aed,color:#ffffff,stroke:#7c3aed,stroke-width:1px
+    style win fill:#1d4ed8,color:#ffffff,stroke:#1d4ed8,stroke-width:1px
+    style phone fill:#15803d,color:#ffffff,stroke:#facc15,stroke-width:5px
+    style tv fill:#be185d,color:#ffffff,stroke:#be185d,stroke-width:1px
+    style local fill:#c2410c,color:#ffffff,stroke:#c2410c,stroke-width:1px
+    style web fill:#475569,color:#ffffff,stroke:#475569
+```
+
+Solid lines are used while you watch; dotted lines are code shared when each project is built.
+
+| Repository | What it does |
+| --- | --- |
+| 🟣 [Central Server](https://github.com/emanique/stremio-native-central-server) | Keeps the films on one computer and serves them to the whole house, with a web player for any browser |
+| 🔵 [Windows App](https://github.com/emanique/stremio-native-app-windows) | Desktop app for Windows 10 and 11 |
+| 🟢 **Android App** (this one) | App for phones and tablets |
+| 🩷 [Android TV App](https://github.com/emanique/stremio-native-app-androidtv) | App for TVs and TV boxes, used with the remote control |
+| 🟠 [Local Server](https://github.com/emanique/stremio-native-local-server) | The streaming engine: inside the three apps, and the base of the central server |
+
+### What each screen can do
+
+| | 🔵 Windows | 🟢 Android | 🩷 Android TV | 🌐 Web player |
+| --- | :---: | :---: | :---: | :---: |
+| Works without a central server | ✅ | ✅ | ✅ | |
+| Finds the central server on the network | ✅ | ✅ | ✅ | comes from it |
+| MyPlaylist: the films the server keeps, in every account | ✅ | ✅ | ✅ | ✅ |
+| Continue Watching uses the source the server already has | ✅ | ✅ | ✅ | ✅ |
+| Server Config: dashboard, cache and settings | ✅ | ✅ | ✅ | ✅ |
+| Live Portuguese subtitles, made by the central server | ✅ | ✅ | ✅ | ✅ |
+| Video converted by the central server when needed | ✅ | ✅ | ✅ | ✅ |
+| Updates | by itself | by itself | by itself | with the server |
+
+## 🚀 Install
+
+1. On the phone, open [the latest release](https://github.com/emanique/stremio-native-app-android/releases/latest).
+2. Get the APK for your device:
+
+   | File | For |
+   | --- | --- |
+   | `…-arm64-v8a-release.apk` | Almost every phone and tablet |
+   | `…-armeabi-v7a-release.apk` | Old 32-bit phones |
+
+3. Open it. Android asks once for permission to install apps from that source.
+4. Sign in with your Stremio account.
+
+> [!NOTE]
+> The app looks for new versions in the releases of this repository, and Android asks you to confirm each one.
+
+## 🔗 Use it with the central server
+
+A new installation uses the server inside the app, so there is nothing to set up. To share one library between all your screens:
+
+1. Install the [Central Server](https://github.com/emanique/stremio-native-central-server) on a computer that stays on.
+2. In the app, open **Settings → Streaming Server** and press **Search for servers on the network**, or type the address.
+3. Choose the server that was found. The one inside the app then stays off.
+
+## 🛠️ Build
 
 Needs JDK 21 and the Android SDK (platform 37, NDK 29.0.13846066).
 
 ```bash
 git clone --recurse-submodules https://github.com/emanique/stremio-native-app-android
 cd stremio-native-app-android
+.github/scripts/get-server.sh
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-The server inside the app comes already compiled from
-[stremio-native-local-server](https://github.com/emanique/stremio-native-local-server); `server.txt` says which
-version. Get it before building the app, otherwise a new install stops at "stream_server JNI library
-is unavailable":
+`get-server.sh` downloads the server already compiled from the [Local Server](https://github.com/emanique/stremio-native-local-server), in the version written in `server.txt`. Without it, a new install stops at "stream_server JNI library is unavailable".
 
-```bash
-.github/scripts/get-server.sh
-```
+| Path | |
+| --- | --- |
+| `app/` | The app, with the same code as the [Android TV App](https://github.com/emanique/stremio-native-app-androidtv) |
+| `server.txt` | The version of the streaming server |
+| `streamio-core-kotlin/` | Kotlin bridge to the Stremio core (submodule) |
+| `third_party/mpv-android-lib/` | MPV for Android, see its LICENSE |
 
-## Releases
+### Publish a version
 
-Pushing a tag such as `v1.3.0` builds the app and publishes the signed APKs. It needs three
-repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` (of the keystore and
-of the key) and `ANDROID_KEY_ALIAS`.
+Pushing a tag `vX.Y.Z` builds the app and publishes the signed APKs. It needs three repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` (of the keystore and of the key) and `ANDROID_KEY_ALIAS`.
 
-## Folders
+## 📄 Credits
 
-- `app/`: the app
-- `server.txt`: the version of the streaming server
-- `streamio-core-kotlin/`: Kotlin bridge to the Stremio core (submodule)
-- `third_party/mpv-android-lib/`: MPV for Android, see its LICENSE
+Based on [Stremio Mobile for Android](https://github.com/stremio-native/stremio-android) by Matthew Shaji (perpetus), whose history is kept in this repository.
+
+---
+
+<p align="center"><sub>Community project, not affiliated with or endorsed by Stremio.</sub></p>
